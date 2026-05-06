@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Simulador de Acelerador de Partículas | Proyecto Final</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Importar Three.js y complementos desde CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- Barra lateral de controles -->
+        <aside class="controls-panel">
+            <h1>⚡ Acelerador de Partículas</h1>
+            <p class="subtitle">Simulación en tiempo real | Proyecto Final de Mecánica</p>
+            
+            <div class="control-group">
+                <label for="beamEnergy">⚡ Energía del haz (MeV)</label>
+                <input type="range" id="beamEnergy" min="50" max="500" step="10" value="250">
+                <span id="energyValue" class="value-display">250 MeV</span>
+            </div>
+
+            <div class="control-group">
+                <label for="magnetStrength">🧲 Fuerza del imán (k1)</label>
+                <input type="range" id="magnetStrength" min="-5" max="5" step="0.1" value="2.5">
+                <span id="magnetValue" class="value-display">2.5</span>
+            </div>
+
+            <div class="control-group">
+                <label for="numParticles">🔘 Número de partículas</label>
+                <input type="range" id="numParticles" min="100" max="2000" step="100" value="800">
+                <span id="particlesValue" class="value-display">800</span>
+            </div>
+
+            <div class="control-group">
+                <label for="beamFocus">🎯 Enfoque del haz (beta)</label>
+                <input type="range" id="beamFocus" min="1" max="10" step="0.5" value="5">
+                <span id="focusValue" class="value-display">5.0</span>
+            </div>
+
+            <button id="simulateBtn" class="simulate-button">🚀 EJECUTAR SIMULACIÓN</button>
+            <button id="resetViewBtn" class="reset-button" style="background: #555;">🎥 Resetear vista</button>
+
+            <div class="stats" id="statsPanel">
+                <h3>📊 Estadísticas</h3>
+                <div id="statsContent">
+                    <p>Partículas en haz: <span id="statParticles">-</span></p>
+                    <p>Partículas perdidas: <span id="statLost">-</span></p>
+                    <p>Tasa de éxito: <span id="statSuccess">-</span>%</p>
+                    <p>Energía promedio: <span id="statEnergy">-</span> MeV</p>
+                </div>
+            </div>
+
+            <div class="info">
+                <h3>📖 ¿Cómo funciona?</h3>
+                <p>Este simulador modela el movimiento de partículas cargadas a través de un acelerador lineal con 3 imanes cuadrupolos. Los imanes enfocan/desenfocan el haz en los ejes X y Y.</p>
+                <p><strong>Teoría:</strong> La fuerza del imán <em>k1</em> positiva enfoca en X y desenfoca en Y (efecto alternante).</p>
+            </div>
+        </aside>
+
+        <!-- Área principal de visualización 3D -->
+        <main class="visualization-area">
+            <div id="canvas-container"></div>
+            <div class="legend">
+                <span style="background: #ff3366;"></span> Partículas del haz
+                <span style="background: #33ff66;"></span> Imanes (cuadrupolos)
+                <span style="background: #ffaa33;"></span> Detectores/pantallas
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
